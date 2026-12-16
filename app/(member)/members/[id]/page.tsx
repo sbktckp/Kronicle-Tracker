@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { db } from "@/lib/supabase";
-import { CATEGORIES, DOMAINS, RESULTS, day } from "@/lib/labels";
+import { CATEGORIES, DOMAINS, PARTICIPATION, RESULTS, day, resultLabel } from "@/lib/labels";
 
 type Item = { id: string; tournament: string; event_date: string; role: string; category: string; result: string; teammates: string | null; points: number };
 
@@ -16,7 +16,7 @@ export default async function Profile({ params }: { params: Promise<{ id: string
   const list = (history ?? []) as Item[];
   const count = (category: string, result: string) => list.filter((a) => a.category === category && a.result === result).length;
   const average = scores?.length ? (scores.reduce((s, x) => s + x.score, 0) / scores.length).toFixed(1) : "–";
-  const stats = [["XP", list.reduce((s, a) => s + a.points, 0)], ["Achievements", list.length], ["Adj breaks", count("adjudication", "break")], [`Mock avg (${scores?.length ?? 0})`, average]];
+  const stats = [["XP", list.reduce((s, a) => s + a.points, 0)], ["Breaks", list.filter((a) => a.role === "speaker").length], ["Adj breaks", count("adjudication", "break")], [`Mock avg (${scores?.length ?? 0})`, average]];
   return (
     <>
       <div>
@@ -34,13 +34,17 @@ export default async function Profile({ params }: { params: Promise<{ id: string
           <tbody>{Object.entries(RESULTS).map(([key, label]) => <tr key={key} className="border-t border-ink/20"><td className="py-1">{label}</td><td>{count("novice", key)}</td><td>{count("open", key)}</td></tr>)}</tbody>
         </table>
       </section>
+      <section className="card">
+        <h2 className="h2 mb-2">Participation</h2>
+        {Object.entries(PARTICIPATION).map(([key, label]) => <p key={key} className="flex justify-between border-t border-ink/20 py-1"><span>{label}</span><span>{count("participation", key)}</span></p>)}
+      </section>
       <h2 className="h2">Record</h2>
       {!list.length && <p className="card">No approved achievements yet.</p>}
       {list.map((a) => (
         <article key={a.id} className="card">
           <p className="label text-red">{day(a.event_date)} · +{a.points} XP</p>
           <h3 className="h2">{a.tournament}</h3>
-          <p>{CATEGORIES[a.category]} · {RESULTS[a.result]}{a.teammates ? ` · with ${a.teammates}` : ""}</p>
+          <p>{CATEGORIES[a.category]} · {resultLabel(a.result)}{a.teammates ? ` · with ${a.teammates}` : ""}</p>
         </article>
       ))}
     </>

@@ -1,7 +1,7 @@
 import { db } from "@/lib/supabase";
 import { requireAdmin } from "@/lib/auth";
 import { addAnnouncement, addEvent, reviewClaim, reviewMember } from "@/app/actions";
-import { CATEGORIES, DOMAINS, RESULTS } from "@/lib/labels";
+import { CATEGORIES, DOMAINS, resultLabel } from "@/lib/labels";
 
 export default async function Admin() {
   await requireAdmin();
@@ -35,7 +35,7 @@ export default async function Admin() {
         <form key={c.id} action={reviewClaim} className="card space-y-2">
           <input type="hidden" name="id" value={c.id} />
           <h3 className="h2">{c.kronicle_profiles?.full_name}</h3>
-          <p>{c.tournament} · {c.event_date}<br />{CATEGORIES[c.category]} · {RESULTS[c.result]}{c.teammates ? ` · with ${c.teammates}` : ""}</p>
+          <p>{c.tournament} · {c.event_date}<br />{CATEGORIES[c.category]} · {resultLabel(c.result)}{c.teammates ? ` · with ${c.teammates}` : ""}</p>
           <p className="flex gap-4 underline">
             {c.proof_path && <a href={url(c.proof_path) ?? undefined} target="_blank" rel="noreferrer">Proof file</a>}
             {c.proof_link && <a href={c.proof_link} target="_blank" rel="noreferrer">Proof link</a>}

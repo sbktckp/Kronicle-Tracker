@@ -1,6 +1,6 @@
 import { db } from "@/lib/supabase";
 import { requireMember } from "@/lib/auth";
-import { CATEGORIES, RESULTS } from "@/lib/labels";
+import { CATEGORIES, resultLabel } from "@/lib/labels";
 import ClaimForm from "./form";
 
 export default async function Xp() {
@@ -17,7 +17,7 @@ export default async function Xp() {
         <article key={c.id} className="card">
           <p className="label text-red">{c.status}{c.status === "approved" ? ` · +${c.points} XP` : ""}</p>
           <h3 className="h2">{c.tournament}</h3>
-          <p>{CATEGORIES[c.category]} · {RESULTS[c.result]}</p>
+          <p>{CATEGORIES[c.category]} · {resultLabel(c.result)}</p>
           {c.review_note && <p className="italic">Admin: {c.review_note}</p>}
         </article>
       ))}

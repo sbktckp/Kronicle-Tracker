@@ -58,6 +58,8 @@ export function Objection() {
 const STAGES = ["Break", "Octos", "Quarters", "Semis", "Final", "Champion"];
 const POINTS = { Novice: [5, 8, 12, 18, 25, 40], Open: [8, 12, 18, 25, 35, 55] };
 
+const TAKING_PART = [["Internal mock", 2], ["Cross mock", 3], ["Competition", 8], ["Kronicle competition", 10]] as const;
+
 export function Climb() {
   const [category, setCategory] = useState<keyof typeof POINTS>("Novice");
   const [stage, setStage] = useState(0);
@@ -82,6 +84,12 @@ export function Climb() {
           ))}
         </div>
         <p className="mt-4 text-center text-sm">Breaking as an adjudicator earns 15 XP.</p>
+        <div className="mt-5 border-t-2 border-dashed border-ink/50 pt-4">
+          <p className="label text-center text-red">Showing up counts too</p>
+          <div className="grid grid-cols-2 gap-3 text-center md:grid-cols-4">
+            {TAKING_PART.map(([name, points]) => <div key={name} className="border-2 border-ink p-2"><p className="font-display text-3xl text-red">+{points}</p><p className="text-xs uppercase">{name}</p></div>)}
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -91,7 +99,7 @@ const STEPS = [
   ["Sign in", "Use your college Google account."],
   ["Open your file", "Add your details and pick one or two domains."],
   ["Get cleared", "An admin approves your request."],
-  ["Build the record", "Claim XP for your breaks and climb the leaderboard."],
+  ["Build the record", "Claim XP for taking part and for breaking, then climb the leaderboard."],
 ];
 
 export function Trail() {

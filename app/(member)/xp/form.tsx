@@ -2,7 +2,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { browserDb } from "@/lib/supabase-browser";
-import { RESULTS } from "@/lib/labels";
+import { PARTICIPATION, RESULTS } from "@/lib/labels";
 
 export default function ClaimForm({ userId }: { userId: string }) {
   const router = useRouter();
@@ -27,9 +27,10 @@ export default function ClaimForm({ userId }: { userId: string }) {
       if (error) { setBusy(false); return setMessage("Upload failed. Use an image or a PDF."); }
     }
     const adj = role === "adjudicator";
+    const took = role === "participant";
     const { error } = await supabase.from("kronicle_xp_claims").insert({
       tournament: String(f.get("tournament")).trim(), event_date: f.get("date"), role,
-      category: adj ? "adjudication" : f.get("category"), result: adj ? "break" : f.get("result"),
+      category: took ? "participation" : adj ? "adjudication" : f.get("category"), result: adj ? "break" : f.get("result"),
       teammates: String(f.get("teammates") ?? "").trim() || null, proof_path: path, proof_link: link || null,
     });
     setBusy(false);
@@ -40,10 +41,13 @@ export default function ClaimForm({ userId }: { userId: string }) {
 
   return (
     <form onSubmit={submit} className="card space-y-4">
-      <label className="block"><span className="label">Tournament</span><input name="tournament" required minLength={2} maxLength={120} className="field" /></label>
+      <label className="block"><span className="label">Tournament or mock</span><input name="tournament" required minLength={2} maxLength={120} className="field" /></label>
       <label className="block"><span className="label">Date</span><input name="date" type="date" required className="field" /></label>
       <label className="block"><span className="label">You were</span>
-        <select value={role} onChange={(e) => setRole(e.target.value)} className="field"><option value="speaker">Speaker</option><option value="adjudicator">Adjudicator (broke)</option></select></label>
+        <select value={role} onChange={(e) => setRole(e.target.value)} className="field"><option value="speaker">Speaker who broke</option><option value="participant">Participant</option><option value="adjudicator">Adjudicator who broke</option></select></label>
+      {role === "participant" && (
+        <label className="block"><span className="label">What you took part in</span><select name="result" className="field">{Object.entries(PARTICIPATION).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
+      )}
       {role === "speaker" && (
         <>
           <label className="block"><span className="label">Category</span><select name="category" className="field"><option value="novice">Novice</option><option value="open">Open</option></select></label>
