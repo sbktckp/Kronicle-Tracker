@@ -3,6 +3,7 @@ import Link from "next/link";
 import { db } from "@/lib/supabase";
 import { when } from "@/lib/labels";
 import Scene from "./landing/Scene";
+import { Climb, Intro, Objection, Trail } from "./landing/Extras";
 import { CaseProgress, Flashlight, Quiz, Roulette } from "./landing/Play";
 
 export const dynamic = "force-dynamic";
@@ -27,7 +28,9 @@ export default async function Landing() {
 
   return (
     <main className="overflow-x-clip">
+      <Intro />
       <CaseProgress />
+      <Objection />
       <header className="flex items-center justify-between gap-3 border-b-2 border-dashed border-ink/50 px-4 py-2">
         <Image src="/logo.jpg" alt="Kronicle" width={56} height={56} className="rounded-full" priority />
         <p className="hidden text-xs uppercase tracking-widest sm:block">Case no. KRO // DEB // SOC</p>
@@ -83,7 +86,11 @@ export default async function Landing() {
         </div>
       </section>
 
+      <Climb />
+
       <Quiz />
+
+      <Trail />
 
       {!!events?.length && (
         <section className="space-y-8 px-5 py-16 md:px-16">
@@ -98,7 +105,7 @@ export default async function Landing() {
         </section>
       )}
 
-      <footer className="bg-ink px-5 py-14 text-center text-note">
+      <footer className="bg-ink px-5 pb-28 pt-14 text-center text-note">
         <Image src="/logo.jpg" alt="" width={96} height={96} className="mx-auto rounded-full" />
         <p className="mt-5 font-display text-4xl uppercase">Your turn to testify</p>
         <Link href="/login" className="btn mt-6">Sign in with Google</Link>
