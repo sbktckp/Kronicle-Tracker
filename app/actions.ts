@@ -2,6 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/supabase";
+import { requireUser } from "@/lib/auth";
 
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const check = ({ error }: { error: { message: string } | null }) => { if (error) throw new Error(error.message); };
@@ -9,9 +10,11 @@ const check = ({ error }: { error: { message: string } | null }) => { if (error)
 export async function register(_: string, f: FormData) {
   const domains = f.getAll("domains").map(String);
   if (domains.length < 1 || domains.length > 2) return "Pick one or two domains.";
+  const me = await requireUser();
+  const roll = /^(\d+)@kiit\.ac\.in$/.exec(me.email ?? "")?.[1] ?? text(f, "roll");
   const supabase = await db();
   const { error } = await supabase.rpc("kronicle_register", {
-    p_full_name: text(f, "full_name"), p_roll: text(f, "roll"), p_year: Number(text(f, "year")),
+    p_full_name: text(f, "full_name"), p_roll: roll, p_year: Number(text(f, "year")),
     p_branch: text(f, "branch"), p_phone: text(f, "phone"), p_domains: domains,
   });
   if (error) return "Could not save. Check each field and try again.";

@@ -3,9 +3,9 @@ import { useActionState, useState } from "react";
 import { register } from "@/app/actions";
 import { DOMAINS } from "@/lib/labels";
 
-export default function JoinForm({ name }: { name: string }) {
+export default function JoinForm({ name, roll }: { name: string; roll: string }) {
   const [error, action, busy] = useActionState(register, "");
-  const [form, setForm] = useState({ full_name: name, roll: "", year: "1", branch: "", phone: "" });
+  const [form, setForm] = useState({ full_name: name, roll, year: "1", branch: "", phone: "" });
   const [domains, setDomains] = useState<string[]>([]);
   const bind = (k: keyof typeof form) => ({
     name: k, value: form[k], required: true, className: "field",
@@ -14,7 +14,7 @@ export default function JoinForm({ name }: { name: string }) {
   return (
     <form action={action} className="space-y-4">
       <label className="block"><span className="label">Full name</span><input {...bind("full_name")} minLength={2} maxLength={80} /></label>
-      <label className="block"><span className="label">Roll number</span><input {...bind("roll")} minLength={4} maxLength={20} inputMode="numeric" /></label>
+      <label className="block"><span className="label">Roll number{roll && " (from your email)"}</span><input {...bind("roll")} minLength={4} maxLength={20} inputMode="numeric" readOnly={!!roll} /></label>
       <label className="block"><span className="label">Year</span>
         <select {...bind("year")}>{[1, 2, 3, 4, 5].map((y) => <option key={y}>{y}</option>)}</select></label>
       <label className="block"><span className="label">Branch</span><input {...bind("branch")} minLength={2} maxLength={60} placeholder="CSE" /></label>

@@ -9,7 +9,7 @@ export default async function Join() {
     <main className="mx-auto max-w-md space-y-5 p-5">
       <h1 className="h1">Tell us who you are</h1>
       <p className="break-all">Signed in as {me.email}. An admin approves every new member.</p>
-      <JoinForm name={me.name} />
+      <JoinForm name={me.name} roll={/^(\d+)@kiit\.ac\.in$/.exec(me.email ?? "")?.[1] ?? ""} />
     </main>
   );
 }
