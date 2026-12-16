@@ -54,3 +54,7 @@ body {
   .marquee, .reveal, .slam, .swing, .spin { animation: none; }
   .string path { animation: none; stroke-dashoffset: 0; }
 }
+.slam-soft { animation: slam-soft .45s cubic-bezier(.2,1.5,.4,1) both; }
+@keyframes slam-soft { from { opacity: 0; transform: translateY(18px) scale(1.06); } }
+.flashlight { -webkit-mask-image: radial-gradient(circle 120px at var(--x) var(--y), #000 55%, transparent 100%); mask-image: radial-gradient(circle 120px at var(--x) var(--y), #000 55%, transparent 100%); }
+@media (prefers-reduced-motion: reduce) { .slam-soft { animation: none; } }

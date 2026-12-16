@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { db } from "@/lib/supabase";
 import { when } from "@/lib/labels";
+import Scene from "./landing/Scene";
+import { CaseProgress, Flashlight, Quiz, Roulette } from "./landing/Play";
 
 export const dynamic = "force-dynamic";
 
@@ -25,40 +27,14 @@ export default async function Landing() {
 
   return (
     <main className="overflow-x-clip">
+      <CaseProgress />
       <header className="flex items-center justify-between gap-3 border-b-2 border-dashed border-ink/50 px-4 py-2">
         <Image src="/logo.jpg" alt="Kronicle" width={56} height={56} className="rounded-full" priority />
         <p className="hidden text-xs uppercase tracking-widest sm:block">Case no. KRO // DEB // SOC</p>
         <Link href="/login" className="btn">Sign in</Link>
       </header>
 
-      <section className="relative px-4 pb-20 pt-10 md:px-16">
-        <svg className="string pointer-events-none absolute inset-0 h-full w-full opacity-30 md:opacity-80" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
-          <path pathLength={1} vectorEffect="non-scaling-stroke" d="M8 6 L82 30 L18 62 L90 78 L40 96" />
-        </svg>
-        <div className="relative grid items-center gap-10 md:grid-cols-2">
-          <div>
-            <p className="inline-block bg-ink px-2 py-1 text-xs uppercase tracking-widest text-paper">Literary and Debating Society</p>
-            <h1 className="mt-4 font-display uppercase leading-[0.92] text-red">
-              <span className="slam block text-[17vw] md:text-8xl">Speak.</span>
-              <span className="slam block text-[17vw] text-ink [animation-delay:.25s] md:text-8xl">Clash.</span>
-              <span className="slam block text-[13.5vw] [animation-delay:.5s] md:text-8xl">Convince.</span>
-            </h1>
-            <p className="mt-6 max-w-md bg-note p-3 text-lg shadow-md">The evidence is in: chaotic motions, late-night prep and arguments nobody saw coming.</p>
-            <div className="mt-7 flex flex-wrap gap-4">
-              <Link href="/login" className="btn">Join the case</Link>
-              <Link href="/events" className="btn btn-light">Events</Link>
-            </div>
-          </div>
-          <div className="relative mx-auto w-[min(78vw,360px)]">
-            <span className="pin -top-2 left-1/2" />
-            <div className="photo swing">
-              <Image src="/logo.jpg" alt="Kronicle logo: per virtutem veritas" width={720} height={720} priority />
-              <p className="pt-3 text-center">Exhibit A: per virtutem veritas</p>
-            </div>
-            <span className="stamp slam absolute -bottom-6 -left-4 bg-paper text-2xl [animation-delay:.9s]">Truth wanted</span>
-          </div>
-        </div>
-      </section>
+      <Scene />
 
       <Tape tilt="-rotate-2" />
       <Tape tilt="rotate-2" reverse />
@@ -96,6 +72,9 @@ export default async function Landing() {
         </div>
       </section>
 
+      <Flashlight />
+      <Roulette />
+
       <section className="tape !border-none px-5 py-16 md:px-16">
         <div className="reveal mx-auto max-w-2xl text-center">
           <p className="font-display text-[11vw] uppercase leading-none md:text-7xl">Achievements 2026</p>
@@ -103,6 +82,8 @@ export default async function Landing() {
           <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="btn mt-7 !border-note !outline-note">See the evidence on Instagram</a>
         </div>
       </section>
+
+      <Quiz />
 
       {!!events?.length && (
         <section className="space-y-8 px-5 py-16 md:px-16">
