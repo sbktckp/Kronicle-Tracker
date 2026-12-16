@@ -10,6 +10,8 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://kronicledebsoc.vercel.app"),
   title: "Kronicle | Literary and Debating Society",
   description: "Per virtutem veritas. The official literary and debating society.",
+  openGraph: { siteName: "Kronicle", type: "website", url: "/" },
+  twitter: { card: "summary_large_image" },
 };
 export const viewport: Viewport = { themeColor: "#e9dcc0" };
 
