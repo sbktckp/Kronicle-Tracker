@@ -21,11 +21,11 @@ export default async function Profile({ params }: { params: Promise<{ id: string
     <>
       <div>
         <h1 className="h1">{p.full_name}</h1>
-        {p.nickname && <p className="italic">“{p.nickname}”</p>}
+        {p.nickname && <p>“{p.nickname}”</p>}
         <p className="mt-1">Year {p.year} · {p.branch} · {p.domains.map((d: string) => DOMAINS[d]).join(", ")}</p>
       </div>
       <div className="grid grid-cols-2 gap-4">
-        {stats.map(([label, value]) => <div key={label} className="card"><p className="label">{label}</p><p className="font-display text-3xl font-black">{value}</p></div>)}
+        {stats.map(([label, value]) => <div key={label} className="card"><p className="label">{label}</p><p className="font-display text-3xl">{value}</p></div>)}
       </div>
       <section className="card">
         <h2 className="h2 mb-2">Breaks by stage</h2>

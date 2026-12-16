@@ -20,8 +20,8 @@ export default function Login() {
   return (
     <main className="mx-auto flex min-h-svh max-w-sm flex-col justify-center gap-5 p-6">
       <Link href="/" className="underline">← Home</Link>
-      <h1 className="h1">Enter the house</h1>
-      <p>Members sign in with their KIIT Google account.</p>
+      <h1 className="h1">Identify yourself</h1>
+      <p>Members sign in with their college Google account.</p>
       {error && <p role="alert" className="card text-red">{error}</p>}
       <button onClick={signIn} className="btn">Continue with Google</button>
     </main>

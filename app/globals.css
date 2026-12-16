@@ -1,25 +1,56 @@
 @import "tailwindcss";
 @theme {
-  --color-paper: #f5f2ea;
-  --color-ink: #0f0e0c;
-  --color-red: #c8321e;
-  --font-display: var(--font-serif), Georgia, serif;
+  --color-paper: #e9dcc0;
+  --color-note: #f8f0da;
+  --color-ink: #1a120c;
+  --color-red: #7d0d0d;
+  --color-kraft: #a8996e;
+  --color-indigo: #1d2b6b;
+  --color-mustard: #e3a11f;
+  --font-display: var(--font-stamp-face), Impact, sans-serif;
+  --font-type: var(--font-type-face), "Courier New", monospace;
+  --font-serif-face: var(--font-serif), Georgia, serif;
 }
-body { background: var(--color-paper); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+body {
+  color: var(--color-ink);
+  font-family: var(--font-type);
+  background-color: var(--color-paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-font-smoothing: antialiased;
+}
 @layer components {
-  .h1 { font-family: var(--font-display); font-weight: 900; font-size: 2.25rem; line-height: 1; letter-spacing: -0.02em; }
-  .h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.4rem; }
-  .card { border: 1.5px solid var(--color-ink); background: #fffdf8; padding: 1rem; box-shadow: 4px 4px 0 var(--color-ink); }
-  .btn { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; border: 1.5px solid var(--color-ink); background: var(--color-ink); color: var(--color-paper); padding: 0 1.25rem; font-weight: 600; cursor: pointer; }
+  .h1 { font-family: var(--font-display); font-size: 2.3rem; line-height: 1.05; color: var(--color-red); text-transform: uppercase; }
+  .h2 { font-family: var(--font-serif-face); font-weight: 900; font-size: 1.35rem; line-height: 1.2; }
+  .card { position: relative; border: 1px solid #1a120c55; background: var(--color-note); padding: 1.1rem 1rem; box-shadow: 0 2px 0 #1a120c22, 6px 8px 18px #3b260f40; }
+  .card::before { content: ""; position: absolute; top: -10px; left: 50%; width: 84px; height: 22px; translate: -50% 0; rotate: -3deg; background: #cdbb86b3; box-shadow: 0 1px 2px #0002; }
+  .btn { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; border: 2px solid var(--color-red); outline: 1px solid var(--color-red); outline-offset: 2px; background: var(--color-red); color: #fbf3de; padding: 0 1.25rem; text-transform: uppercase; letter-spacing: .08em; cursor: pointer; transition: transform .15s; }
+  .btn:hover { transform: rotate(-2deg) scale(1.04); }
   .btn:disabled { opacity: .5; }
-  .btn-light { background: transparent; color: var(--color-ink); }
-  .field { width: 100%; min-height: 44px; border: 1.5px solid var(--color-ink); background: #fffdf8; padding: .5rem .75rem; font-size: 16px; }
-  .label { display: block; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .25rem; }
+  .btn-light { background: transparent; color: var(--color-red); }
+  .field { width: 100%; min-height: 44px; border: 0; border-bottom: 2px dashed var(--color-ink); background: #fffaea; padding: .5rem .75rem; font-size: 16px; }
+  .label { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; margin-bottom: .25rem; }
+  .stamp { display: inline-block; font-family: var(--font-display); text-transform: uppercase; color: var(--color-red); border: 4px solid currentColor; padding: .15em .5em; rotate: -6deg; }
+  .tape { background: var(--color-red); color: #fbf3de; border-block: 3px dashed #fbf3de99; box-shadow: 0 6px 16px #0004; }
+  .photo { background: #fbf6e8; padding: 10px 10px 34px; box-shadow: 8px 12px 26px #3b260f59; }
+  .pin { position: absolute; width: 18px; height: 18px; border-radius: 99px; background: radial-gradient(circle at 35% 30%, #ff6b5c, #7d0d0d 70%); box-shadow: 2px 4px 5px #0006; z-index: 2; }
 }
-.marquee { display: flex; width: max-content; animation: marquee 24s linear infinite; }
+.marquee { display: flex; width: max-content; animation: marquee 22s linear infinite; }
+.reverse { animation-direction: reverse; }
 @keyframes marquee { to { transform: translateX(-50%); } }
+.slam { animation: slam .55s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes slam { from { opacity: 0; transform: scale(3) rotate(18deg); } }
+.swing { transform-origin: 50% 0; animation: swing 5s ease-in-out infinite; }
+@keyframes swing { 0%,100% { rotate: -3deg; } 50% { rotate: 3deg; } }
+.string path { fill: none; stroke: var(--color-red); stroke-width: 2.5; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.6s .5s ease-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.spin { animation: spin 40s linear infinite; }
+@keyframes spin { to { rotate: 360deg; } }
 @supports (animation-timeline: view()) {
-  .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
-  @keyframes reveal { from { opacity: 0; transform: translateY(48px); } }
+  .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(90px) rotate(7deg) scale(.9); } }
 }
-@media (prefers-reduced-motion: reduce) { .marquee, .reveal { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee, .reveal, .slam, .swing, .spin { animation: none; }
+  .string path { animation: none; stroke-dashoffset: 0; }
+}

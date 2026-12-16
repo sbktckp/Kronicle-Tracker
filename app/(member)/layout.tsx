@@ -7,7 +7,7 @@ export default async function MemberLayout({ children }: { children: React.React
   return (
     <>
       <header className="flex items-center justify-between border-b-2 border-ink px-5 py-3">
-        <Link href="/home" className="font-display text-2xl font-black italic">Kronicle</Link>
+        <Link href="/home" className="flex items-center gap-2 font-display text-2xl uppercase text-red"><img src="/logo.jpg" alt="" width={44} height={44} className="rounded-full" />Kronicle</Link>
         <form action="/auth/signout" method="post"><button className="min-h-11 underline">Sign out</button></form>
       </header>
       <main className="mx-auto max-w-2xl space-y-5 p-5 pb-28">{children}</main>

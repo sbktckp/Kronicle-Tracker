@@ -21,7 +21,7 @@ export default async function Leaderboard() {
                 <span className="h2 block truncate">{r.full_name}</span>
                 <span className="block truncate text-sm">{r.nickname ? `“${r.nickname}” · ` : ""}{r.domains.map((d) => DOMAINS[d]).join(", ")}</span>
               </span>
-              <span className="text-right"><span className="font-display block text-2xl font-black">{r.total}</span><span className="text-xs">XP</span></span>
+              <span className="text-right"><span className="font-display block text-2xl">{r.total}</span><span className="text-xs">XP</span></span>
             </Link>
           </li>
         ))}

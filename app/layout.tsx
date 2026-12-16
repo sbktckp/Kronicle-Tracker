@@ -1,14 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces } from "next/font/google";
+import { Rubik_Dirt, Special_Elite, Fraunces } from "next/font/google";
 import "./globals.css";
 
+const stamp = Rubik_Dirt({ subsets: ["latin"], weight: "400", variable: "--font-stamp-face" });
+const type = Special_Elite({ subsets: ["latin"], weight: "400", variable: "--font-type-face" });
 const serif = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-serif" });
-export const metadata: Metadata = { title: "Kronicle | KIIT Debating Society", description: "The literary and debating society of KIIT." };
-export const viewport: Viewport = { themeColor: "#f5f2ea" };
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://kronicledebsoc.vercel.app"),
+  title: "Kronicle | Literary and Debating Society",
+  description: "Per virtutem veritas. The official literary and debating society.",
+};
+export const viewport: Viewport = { themeColor: "#e9dcc0" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={serif.variable}>
+    <html lang="en" className={`${stamp.variable} ${type.variable} ${serif.variable}`}>
       <body>{children}</body>
     </html>
   );
